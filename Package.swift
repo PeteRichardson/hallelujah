@@ -15,7 +15,7 @@ let package = Package(
             linkerSettings: [
                 .unsafeFlags([
                     "-Xlinker", "-sectcreate",
-                    "-Xlinker", "__TEXT",
+                    "-Xlinker", "__DATA_CONST",
                     "-Xlinker", "__hallelujah",
                     "-Xlinker", "\(packageRoot)/Hallelujah.aiff",
                 ])

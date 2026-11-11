@@ -5,11 +5,13 @@
 import AVFoundation
 import MachO
 
-/// Returns the sound that the linker embedded in the `__TEXT,__hallelujah` section.
+/// Returns the sound that the linker embedded in the `__DATA_CONST,__hallelujah` section.
+/// The segment is read-only at run time, so nothing can overwrite the sound, and it is
+/// not executable, which suits raw sample data.
 func embeddedSound() -> Data? {
     var size: UInt = 0
     let header = #dsohandle.assumingMemoryBound(to: mach_header_64.self)
-    guard let bytes = getsectiondata(header, "__TEXT", "__hallelujah", &size), size > 0 else {
+    guard let bytes = getsectiondata(header, "__DATA_CONST", "__hallelujah", &size), size > 0 else {
         return nil
     }
     return Data(bytesNoCopy: bytes, count: Int(size), deallocator: .none)
